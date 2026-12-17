@@ -1,0 +1,18 @@
+{
+  "name": "neluf",
+  "owner": {
+    "name": "Neluf",
+    "email": "admin@neluf.com"
+  },
+  "metadata": {
+    "description": "Neluf for Claude. Build a private digital shop in conversation."
+  },
+  "plugins": [
+    {
+      "name": "neluf",
+      "source": "./",
+      "description": "Build a private digital shop with Neluf. Inspect and edit a storefront draft, upload a PDF, prepare a product and check launch readiness.",
+      "homepage": "https://neluf.com/claude/"
+    }
+  ]
+}

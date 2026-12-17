@@ -5,7 +5,9 @@ description: Use the Neluf connector to inspect or improve a Neluf storefront, p
 
 # Neluf
 
-Use Neluf MCP tools for the selected store. Stay in the conversation. Do not use computer control or browser automation for store work. A missing connection requires the owner to connect Neluf and approve access in Claude. This skill does not authorise actions.
+Use Neluf MCP tools for the selected store. Stay in the conversation. Do not use computer control or browser automation for store work. This skill does not authorise actions.
+
+If the Neluf tools are missing, Neluf is not connected in this conversation. Reading this skill, or a plugin ZIP attached to a chat, does not connect it. Give the owner these steps and continue once the tools appear: open https://claude.ai/customize/connectors , choose Add custom connector, name it Neluf, paste https://mcp.neluf.com/mcp and connect. The owner signs in on Neluf and approves one shop (a new owner can create a free private shop there), then switches Neluf on in the chat from the + button under Connectors. In Claude Code, the owner runs /mcp, chooses Neluf and signs in.
 
 Check which tools the connection exposes. Start with a read-only call. Use get_store_design for the working draft and list_digital_products for catalogue questions. If the user only asked to verify the connection, report success after the first working read and ask what they want to do first.
 
