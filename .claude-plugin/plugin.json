@@ -1,7 +1,7 @@
 {
   "name": "neluf",
-  "description": "Build a private digital shop with Neluf. Inspect and edit a storefront draft, upload a PDF or ZIP, prepare a product and check launch readiness.",
-  "version": "1.2.1",
+  "description": "Run a Neluf shop from Claude. Edit storefront drafts, prepare products, work with orders, marketing and search listings, and check launch readiness, within the access the owner approves.",
+  "version": "1.3.0",
   "author": {
     "name": "Neluf",
     "email": "admin@neluf.com",

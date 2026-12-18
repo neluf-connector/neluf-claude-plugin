@@ -1,6 +1,6 @@
 # Neluf for Claude
 
-Prepare a private digital shop in conversation. Inspect an existing design, edit its draft, check phone and desktop layouts, upload a PDF or ZIP and prepare an unpublished product.
+Run your Neluf shop in conversation. Inspect and edit a design draft, check phone and desktop layouts, upload a PDF or ZIP and prepare an unpublished product. With the owner's permission, Claude can also read orders and customers, fulfil and cancel orders, change prices and stock, draft emails, forms, pages and blog posts, manage search listings and redirects, and save notes and workflows.
 
 ## Connect
 
@@ -38,19 +38,32 @@ Attaching the ZIP only gives Claude files to read. It does not install or connec
 
 ### Approve access
 
-Sign in on Neluf with your email, choose a ready store or create a free private shop, and review access in the selected shop. Design access includes preview and launch checks. Product access includes the private PDF vault and draft product creation. Only approve a connection you initiated. No API key belongs in this repository.
+Sign in on Neluf with your email, choose a ready store or create a free private shop, and review access in the selected shop. The connector asks for seven access areas. Tick the ones you want Claude to use:
+
+| Area | What Claude can do |
+| --- | --- |
+| Design and homepage | Edit design drafts, workspaces, templates and components; preview and test layouts; check launch readiness; upload and generate images; draft pages and blog posts; manage search listings, redirects, structured data and domain checks |
+| Catalogue | Search products and edit smart collections |
+| Prices and stock | Upload files to the private vault, create product drafts, change prices and stock, set products to draft or archived |
+| Orders and customers (read) | Look up orders, customers and sales figures |
+| Order actions | Fulfil or cancel orders and add order notes |
+| Marketing | Forms and submissions, subscribers, abandoned carts, email drafts and test emails to you |
+| Workflows and admin pages | Notes about your store, repeatable workflows and your own admin pages |
+
+Claude gets every store tool the ticked areas allow. Change the areas later in your store admin under **AI > Connect your AI**, without reconnecting. A connection approved before 18 December 2026 keeps its original design and product areas until you tick more or reconnect. Only approve a connection you initiated. No API key belongs in this repository.
 
 ## Try it
 
 - “Show me the mobile version of my homepage and identify the first three problems. Don’t change anything.”
 - “Use the approved workbook in my vault to prepare a draft listing. Show me the proposed price first.”
+- “List this week’s unfulfilled orders with their totals. Don’t change anything.”
 - “What is still preventing this shop from launching?”
 
-The owner reviews sensitive actions in Neluf. The connector cannot publish a store, activate a product, issue a refund, move money or generate AI media. The underlying store may require additional permissions. Review drafts for accuracy before publication.
+Claude reads the current values and asks you to confirm the exact order, price or stock change before it touches the live shop. Through this connector Claude cannot issue refunds, take payments, publish a design, component or form, put a product, bundle, page or blog post live, launch the store or send email campaigns to customers. You do those in the store admin. Review drafts for accuracy before publication.
 
 ## Privacy and support
 
-The connector sends the requested operations to the selected Neluf shop and returns results to Claude. Results may include unpublished content, screenshots, filenames and product data. Only supply files you may share. Revoke the connection under Connect my AI in that store. Remove the connector in Claude too.
+The connector sends the requested operations to the selected Neluf shop and returns results to Claude. Results may include unpublished content, screenshots, filenames and product data. If you allow the orders, customers or marketing areas, results can also include order details, customers’ contact details and addresses, form submissions and subscriber email addresses. Only supply files you may share. Revoke the connection under Connect your AI in that store. Remove the connector in Claude too.
 
 [Setup and data handling](https://neluf.com/claude/) · [Merchant privacy](https://admin.neluf.com/merchant-privacy) · [Support](https://neluf.com/contact/)
 

@@ -5,13 +5,13 @@
     "email": "admin@neluf.com"
   },
   "metadata": {
-    "description": "Neluf for Claude. Build a private digital shop in conversation."
+    "description": "Neluf for Claude. Run your Neluf shop in conversation."
   },
   "plugins": [
     {
       "name": "neluf",
       "source": "./",
-      "description": "Build a private digital shop with Neluf. Inspect and edit a storefront draft, upload a PDF or ZIP, prepare a product and check launch readiness.",
+      "description": "Run a Neluf shop from Claude. Edit storefront drafts, prepare products, work with orders, marketing and search listings, and check launch readiness, within the access the owner approves.",
       "homepage": "https://neluf.com/claude/"
     }
   ]
