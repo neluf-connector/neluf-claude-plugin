@@ -1,6 +1,6 @@
 # Neluf for Claude
 
-Prepare a private digital shop in conversation. Inspect an existing design, edit its draft, check phone and desktop layouts, upload a PDF and prepare an unpublished product.
+Prepare a private digital shop in conversation. Inspect an existing design, edit its draft, check phone and desktop layouts, upload a PDF or ZIP and prepare an unpublished product.
 
 ## Connect
 

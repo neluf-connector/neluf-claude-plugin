@@ -1,6 +1,6 @@
 ---
 name: neluf
-description: Use the Neluf connector to inspect or improve a Neluf storefront, prepare an original PDF as a digital product draft, review responsive layouts or check readiness for launch.
+description: Use the Neluf connector to inspect or improve a Neluf storefront, prepare an original PDF or ZIP as a digital product draft, review responsive layouts or check readiness for launch.
 ---
 
 # Neluf
@@ -19,7 +19,7 @@ Use render_preview to check phone and desktop views. Check that the headline des
 
 ## Prepare products
 
-Read [the product workflow](references/products.md) when the merchant asks for a PDF or listing. Obtain permission before uploading, and distinguish a draft from an active product. Never invent reviews, valuations, earnings, discounts or sales.
+Read [the product workflow](references/products.md) when the merchant asks for a PDF, a ZIP or a listing. Obtain permission before uploading, and distinguish a draft from an active product. Never invent reviews, valuations, earnings, discounts or sales.
 
 ## Check the next step
 
