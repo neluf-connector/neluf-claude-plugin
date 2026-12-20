@@ -2,6 +2,8 @@
 
 Run your Neluf shop in conversation. Inspect and edit a design draft, check phone and desktop layouts, upload a PDF or ZIP and prepare an unpublished product. With the owner's permission, Claude can also read orders and customers, fulfil and cancel orders, change prices and stock, draft emails, forms, pages and blog posts, manage search listings and redirects, and save notes and workflows.
 
+Store version 1.26.0 lists 385 tools. This Claude connector offers up to 377 after gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
+
 ## Connect
 
 Use one method. Do not add Neluf twice.
@@ -48,7 +50,7 @@ Sign in on Neluf with your email, choose a ready store or create a free private 
 | Orders and customers (read) | Look up orders, customers and sales figures |
 | Order actions | Fulfil or cancel orders and add order notes |
 | Marketing | Forms and submissions, subscribers, abandoned carts, email drafts and test emails to you |
-| Workflows and admin pages | Notes about your store, repeatable workflows and your own admin pages |
+| Workflows and admin pages | Notes about your store, repeatable workflows, project checkpoints, AI team tasks and scheduled routines on enabled stores, and your own admin pages |
 
 Claude gets every store tool the ticked areas allow. Change the areas later in your store admin under **AI > Connect your AI**, without reconnecting. A connection approved before 18 December 2026 keeps its original design and product areas until you tick more or reconnect. Only approve a connection you initiated. No API key belongs in this repository.
 
@@ -57,6 +59,8 @@ Claude gets every store tool the ticked areas allow. Change the areas later in y
 - “Show me the mobile version of my homepage and identify the first three problems. Don’t change anything.”
 - “Use the approved workbook in my vault to prepare a draft listing. Show me the proposed price first.”
 - “List this week’s unfulfilled orders with their totals. Don’t change anything.”
+- “Check my draft checkout on a phone without placing an order. Tell me which steps were simulated.”
+- “Show me which routines can summarise yesterday’s paid orders without using AI. Wait before scheduling anything.”
 - “What is still preventing this shop from launching?”
 
 Claude reads the current values and asks you to confirm the exact order, price or stock change before it touches the live shop. Through this connector Claude cannot issue refunds, take payments, publish a design, component or form, put a product, bundle, page or blog post live, launch the store or send email campaigns to customers. You do those in the store admin. Review drafts for accuracy before publication.

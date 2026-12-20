@@ -7,3 +7,11 @@ When asked to create a new product, identify its buyer and the task they should 
 3. Use list_digital_products to check for an existing listing. For a new listing, use create_digital_product with the approved file IDs, title, a truthful description, price in the shop currency and a finite access period. Suggest 365 days from purchase unless the owner asks for another supported period. Lifetime downloads are prohibited.
 4. If the request is held for owner review, explain how to check it in Connect my AI. Wait for approval, then retry the exact inputs once. Never approve on the owner’s behalf. If a request times out, check for a saved product before retrying.
 5. Confirm draft status from the response. A draft may be absent from the storefront. The owner controls activation, payment verification and launch.
+
+## Verify each stage
+
+An accepted upload has a file ID. Screening clears only when list_digital_files reports screeningStatus approved or ready. Attach the file only if readyForUse is true. This connector requires approved file IDs for create_digital_product. Never work around that requirement.
+
+Read validate_product_readiness for blockers and preview_product_status to compare draft, coming_soon, active, paused and archived states without saving changes. Report page visibility separately from whether someone can buy. A waiting list collects interest without a preorder or payment. Leave activation and release decisions to the owner.
+
+For a priced private draft with an attached file, run run_checkout_journey using draftProductId. Report readiness only for the stages that passed. No order, payment or download delivery is verified by this check.

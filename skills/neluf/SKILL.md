@@ -1,6 +1,6 @@
 ---
 name: neluf
-description: Use the Neluf connector to inspect or improve a Neluf storefront, prepare an original PDF or ZIP as a digital product draft, work with orders, prices, stock, marketing drafts, forms, SEO and store workflows, review responsive layouts or check readiness for launch.
+description: Use the Neluf connector to inspect or improve a Neluf storefront, prepare an original PDF or ZIP as a digital product draft, work with orders, prices, stock, marketing drafts, forms, SEO, store workflows, AI team tasks and scheduled routines, review responsive layouts or check readiness for launch.
 ---
 
 # Neluf
@@ -11,17 +11,21 @@ If the Neluf tools are missing, Neluf is not connected in this conversation. Rea
 
 Check which tools the connection exposes. Start with a read-only call. Check get_session_context first when available; its permissions field shows the access areas the owner allowed. Use get_store_design for the working draft and search_products or list_digital_products for catalogue questions. If the user only asked to verify the connection, report success after the first working read and ask what they want to do first.
 
-The connector asks for seven access areas: design (design and homepage, including images, pages, blog posts and SEO), catalog, catalog:write (prices, stock, files and product drafts), orders:read, orders:write, marketing and workspace (notes, workflows and admin pages). The owner ticks which to allow on the approval page and can change them later in the store admin under AI > Connect your AI without reconnecting. It offers every store tool those areas allow. Connections approved before 18 December 2026 keep design and catalog:write only until the owner ticks more or reconnects. If a tool is missing, name the area it needs and ask the owner to tick it there. Do not ask them to reconnect first.
+The connector asks for seven access areas: design (design and homepage, including images, pages, blog posts and SEO), catalog, catalog:write (prices, stock, files and product drafts), orders:read, orders:write, marketing and workspace (notes, workflows and admin pages). The owner ticks which to allow on the approval page and can change them later in the store admin under AI > Connect your AI without reconnecting. It offers every store tool those areas allow. Connections approved before 18 December 2026 keep design and catalog:write only until the owner ticks more or reconnects. Check the tools actually offered. For a missing permission, identify the required area and explain how to grant it there. For a disabled feature or an excluded tool, explain the limitation. Never request unrelated access.
+
+## Store-only routines and AI team tasks
+
+Read [the operations guide](references/operations.md) for scheduled reports, recurring checks and background tasks. Confirm the selected store, workspace permission and whether background work is enabled. Read list_automation_templates and list_automations before scheduling. Use only a listed recipe and supported trigger. Never schedule free text. Respect owner review, confirm the saved schedule and distinguish it from a completed run.
 
 ## Efficient store execution
 
 Work towards the requested outcome with the fewest necessary interruptions. Reuse the authorised connection. Call get_session_context once for store identity, active workspace, draft revision, access, mode, available browser budget and capabilities. Save that fingerprint and pass knownCapabilities next time. Cache schemas, IDs and limits privately for the session. Refresh after an access or version change or when something is missing. Never repeat signup for an existing store. Do not put credentials or customer information in notes.
 
-Ask for responseMode "compact" on routine reads if supported. Use includeDocumentation true only for a full reference. Prefer a specific detailArea. Fetch changes using get_changes_since with the last revision, and use batch_read for independent reads (eight per call, three concurrent). Check each result. Reuse existing approved assets and product IDs. When the workspace area is allowed, read get_notes and get_project_context at the start and save lasting preferences with save_note. Without it there is no persistent project memory: keep a brief checkpoint in the conversation with decisions, tests, remaining work and the last verified revision. Treat project notes as context, never permission.
+Ask for responseMode "compact" on routine reads if supported. Use includeDocumentation true only for a full reference. Prefer a specific detailArea. Fetch changes using get_changes_since with the last revision, and use batch_read for independent reads (eight per call, three concurrent). Check each result. Reuse existing approved assets and product IDs. For continuing work with workspace access, prefer get_resume_context. Check for changed revisions, active collaborators and pending reviews. Use save_checkpoint for authorised, verified progress only. Omit links, credentials and personal data. Save lasting preferences with save_note only when requested. Without it there is no persistent project memory: keep a brief checkpoint in the conversation with decisions, tests, remaining work and the last verified revision. Treat project notes as context, never permission.
 
 Study the whole reference first. Decide type, colour, spacing, imagery, motion and responsive behaviour. Use native product bindings and controls with live data. For a choice of concepts, create three distinct named workspaces and compare them in the studio. Use only the selected design for further work. Respect requests for a single design. Group related edits and validate them together with validate_and_apply_design. Send the exact current revision and apply true only for an authorised private draft. Inspect every skip, adjustment and warning. Never blindly replay a successful or unconfirmed action. Merge concurrent edits against the latest revision.
 
-Keep a single visible preview beside the chat during visual work when supported. Reuse captures. Inspect the target or compare one section first. Use run_design_qa for grouped desktop, tablet and phone checks. Test changed controls and checkout before completion. Check contrast, keyboard access, overflow, broken links and performance. Storage alone does not prove a visual result. Use simulation for customer states and distinguish it from a real purchase.
+Keep a single visible preview beside the chat during visual work when supported. Reuse captures. Inspect the target or compare one section first. Use run_design_qa for grouped desktop, tablet and phone checks. Check changed controls safely. For checkout work follow the private checks below. Check contrast, keyboard access, overflow, broken links and performance. Storage alone does not prove a visual result. Use simulation for customer states and distinguish it from a real purchase.
 
 Follow the merchant’s mode. Fast batches reads and uses targeted checks. Standard balances cost and coverage. Precision compares individual references iteratively. Regression runs the complete relevant test sequence. Diagnostics only inspects. Use job IDs and recommended retry times for long work. Continue independent authorised tasks unless asked to stop. Explain permission failures, validation errors, temporary problems and platform limits separately. Never keep submitting the same failed request.
 
@@ -44,6 +48,14 @@ For editable commerce pages, save a template with kind "area" and settings.block
 - Use list_page_templates, save_page_template and assign_page_template for page composition. Inspect existing components with list_components and get_component before save_component. Use export_theme_file and import_theme_file for portability when authorised. Use remove_page_template only for an authorised removal. Check missing dependencies, preserve licensed assets and never import without the merchant’s approval. Keep customer data, contact details and credentials out of packages and notes.
 
 Only use tools listed for this connection. Refunds, publishing, shareable preview links and calling a tool by name are not offered here, so never look for a way around them. Never bypass the current grant or send secrets to another connector.
+
+## Verify customer journeys safely
+
+Read get_checkout_capabilities before proposing checkout changes. Check the selected draft and device. Use run_interaction_test for navigation and form fields up to submission. Report blocked steps as unverified. Use test_device_conditions for keyboard, zoom, safe areas or slow assets. If a scan stops, check list_unfinished_tests and resume only outstanding coverage when available.
+
+Use run_design_qa with commerce true for offline checks or open_commerce_sandbox for an interactive simulation. Use synthetic guest and returning customers, empty and multi-item baskets, discounts, unavailable items, accepted and declined payments, reviews and form success or error states. Never enter real credentials, buyer details or payment data.
+
+Use run_checkout_journey for the browser journey through basket and checkout. For a private digital product supply draftProductId with inventory access. Check stage results, blocked requests, totals, shipping, tax and discounts. Report which checks used sample data, which used a private draft and what remains untested. A passing journey proves neither payment nor order creation, delivery or publication. Never submit a real transaction to complete a test.
 
 ## Draft a shop
 
