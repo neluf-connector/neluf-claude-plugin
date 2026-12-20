@@ -1,5 +1,10 @@
 # Digital product workflow
 
+For connected stores, check the advertised schema. Use dryRun:true to preview supported writes. Explicit confirm:false also prevents saving. For an authorised private draft omit both flags and check the saved revision or product ID. A file-free listing can remain a draft until an approved file is attached. Keep the original workspace intact. Review any CSS, grid or section removals with the merchant before supplying the matching preservationReview token.
+
+For private product checks use validate_structured_data with draftProductId, workspace and revision. In run_checkout_journey choose either draftProductId or productPath. Test the real purchase button separately from simulated basket entry. Report billing, consent and totals only where verified. A private draft can pass preview checks while its public URL remains unavailable.
+
+
 When asked to create a new product, identify its buyer and the task they should be able to complete. With the merchant’s approval, use the client’s available document tools to write an original PDF, or a ZIP when the buyer needs several files or another format. Verify readability and any calculations. If you cannot create a file, offer to prepare the text for the merchant. Never imply the connector created a file it did not create.
 
 1. Use list_digital_files to avoid duplicates. Upload only an authorised PDF or ZIP to the selected store with upload_digital_file. Use the actual filename and file content. If this client cannot transfer the file, ask the merchant to use Digital products in Neluf. Never substitute made-up content.

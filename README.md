@@ -4,7 +4,7 @@ Run your Neluf shop in conversation. Inspect and edit a design draft, check phon
 
 See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
-## Version 3.0.0 · Start locally
+## Version 3.0.1 · Start locally
 
 Capture several authorised pages and their computed styles, build responsive templates, compare screenshots with a slider and verify the approved file checksums before packaging. Resume an interrupted job or review changes against a previous draft. The helpers require Python, Pillow and Playwright Chromium. Captures do not run source JavaScript. Dynamic states and checkout require separate review.
 
