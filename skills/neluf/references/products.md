@@ -8,6 +8,10 @@ When asked to create a new product, identify its buyer and the task they should 
 4. If the request is held for owner review, explain how to check it in Connect my AI. Wait for approval, then retry the exact inputs once. Never approve on the owner’s behalf. If a request times out, check for a saved product before retrying.
 5. Confirm draft status from the response. A draft may be absent from the storefront. The owner controls activation, payment verification and launch.
 
+## Review product FAQs
+
+Preview set_product_faqs without confirm for the exact product IDs and proposed plain-text answers. Use up to ten entries per product. An empty list removes the existing FAQs. Show the merchant the proposed changes. After approval repeat the identical proposal with confirm true and the returned expectedRevision unchanged. If the design, product or proposal changes, preview again. Verify the saved FAQs on the matching product page.
+
 ## Verify each stage
 
 An accepted upload has a file ID. Screening clears only when list_digital_files reports screeningStatus approved or ready. Attach the file only if readyForUse is true. This connector requires approved file IDs for create_digital_product. Never work around that requirement.

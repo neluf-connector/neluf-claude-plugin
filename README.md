@@ -4,9 +4,13 @@ Run your Neluf shop in conversation. Inspect and edit a design draft, check phon
 
 See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
-## Business inbox
+## What changed
 
-Plugin 1.5.0 supports Neluf MCP 1.28.0. Of the 388 store tools, the Claude gateway offers up to 380, depending on the shop and its permissions.
+Plugin 1.6.0 supports Neluf MCP 1.29.0. You can review response times and overdue enquiries, check automation health, preview product FAQ changes and import authorised designs into private workspaces.
+
+For a design review, you can approve a temporary link to a single static screenshot. Anyone with the link can copy that image until the link expires or you revoke it. The default lifetime is 10 minutes and the maximum is 30 minutes.
+
+## Business inbox
 
 Only a store owner can enable inbox access. Grant Marketing to your own connection, then open Customers > Business email in your store admin. Connect the verified mailbox there and opt in to sharing messages with your connected assistant under Reply settings. Enter the mailbox app password only in the store admin. Never paste it into Claude.
 

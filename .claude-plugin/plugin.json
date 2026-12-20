@@ -1,7 +1,7 @@
 {
   "name": "neluf",
   "description": "Run a Neluf shop from Claude. Edit storefront drafts, prepare products, work with orders, marketing and search listings, and check launch readiness, within the access the owner approves.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": {
     "name": "Neluf",
     "email": "admin@neluf.com",
