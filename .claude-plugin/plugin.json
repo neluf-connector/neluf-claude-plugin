@@ -1,7 +1,7 @@
 {
   "name": "neluf",
   "description": "Reconstruct an authorised storefront locally in Claude and review it before optional private Neluf import. Manage a connected shop within the owner's permissions.",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": {
     "name": "Neluf",
     "email": "admin@neluf.com",
