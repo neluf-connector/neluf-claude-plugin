@@ -4,6 +4,14 @@ Run your Neluf shop in conversation. Inspect and edit a design draft, check phon
 
 See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
+## Business inbox
+
+Plugin 1.5.0 supports Neluf MCP 1.28.0. Of the 388 store tools, the Claude gateway offers up to 380, depending on the shop and its permissions.
+
+Only a store owner can enable inbox access. Grant Marketing to your own connection, then open Customers > Business email in your store admin. Connect the verified mailbox there and opt in to sharing messages with your connected assistant under Reply settings. Enter the mailbox app password only in the store admin. Never paste it into Claude.
+
+You can ask Claude to summarise urgent enquiries or prepare a reply for review. This can share customer subjects, message text and reply drafts with Claude. Review and send replies yourself in Business email. Only a fixed acknowledgement can go out automatically, and only if you separately enable it for eligible messages. An enquiry does not give marketing consent. Approve newsletter recipients and delivery in Marketing > Email campaigns.
+
 ## Connect
 
 Use one method. Do not add Neluf twice.
