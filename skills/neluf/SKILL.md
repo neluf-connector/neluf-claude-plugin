@@ -101,6 +101,18 @@ To pair an icon with editable text use setHeader with logoDisplay both, logoMobi
 
 ## Match an authorised design in a connected shop
 
+### Keep the design specification
+
+Use extract_design_specification with authorized true, workspace, revision and path to read computed typography, spacing, section and child boxes and local artwork. Preview first. Set confirm true to store the first immutable snapshot for this revision and path. Omit references to capture the actual desktop, tablet and phone layout. For exact source measurements, include source keyed by device, each with up to 120 selected nodes from an authorised local capture. Keep only id, parent, tag, box and styles. Never supply private text, personal data or credentials. Retrieve a saved revision with get_reference_layout.
+
+### Reconstruct and verify
+
+When the merchant supplies authorised HTML, literal JSX, a native package or labelled screenshot regions, pass design and newWorkspace to reconstruct_from_reference. It uses the native component importer with its binding checks. Use the schema from get_design_package_schema. Review before applying. For an existing design use the same reference inputs as optimise_visual_match. A screenshot alone cannot establish font identity, hidden interactions or product availability.
+
+Use get_reference_layout with references for ordered section measurements. Use match_typography for headings, match_reference_assets with local image paths for artwork candidates and solve_layout_constraints for coordinated changes. Compare several alternatives using generate_design_variants or evaluate_design_variants with named CSS trials. Trial CSS is relative to the measured base. Only replay the returned verified plan after review. Use critique_visual_design once per milestone for visual evidence. Compare reference, render and heatmap using the connected vision model. Send includeImages false for measurements alone.
+
+Keep strict pixel similarity, perceptual design fidelity and layout accuracy separate. Coverage, unmatched areas and commerce controls matter. Use verify_completed_design with the exact revision to report simulated commerce coverage separately. Do not infer live payment success. When approved, use lock_design_elements with action status, then lock or unlock using confirm true and owner review. Lock a section, block, HTML ID/class or setting. Global changes may still affect rendered appearance. Retest after edits.
+
 Start optimise_visual_match with workspace set to draft and the current draft revision, or name a private workspace. A draft simulation uses a virtual copy with no saved changes. Applying an approved draft plan creates a separate named workspace. Applying to an existing named workspace updates that workspace. A failed verification triggers a revision-checked restore or removal of the new copy.
 
 Long pages are captured in segments up to 40,000 CSS pixels. Check full height, matched sections and controls on each device. For a badly stacked layout the tool first trials relevant historical CSS or responsive columns. Review the proposed CSS before requesting approval. Never infer a complete match from the shared area alone.
