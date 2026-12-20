@@ -101,15 +101,21 @@ To pair an icon with editable text use setHeader with logoDisplay both, logoMobi
 
 ## Match an authorised design in a connected shop
 
-Use optimise_visual_match on a named private workspace. Keep the original draft intact. Confirm rights first. Supply full-page screenshots from this store’s media library for desktop (1440px wide) and phone (390px wide). A tablet reference is optional. Use the exact revision and path. For example
+Start optimise_visual_match with workspace set to draft and the current draft revision, or name a private workspace. A draft simulation uses a virtual copy with no saved changes. Applying an approved draft plan creates a separate named workspace. Applying to an existing named workspace updates that workspace. A failed verification triggers a revision-checked restore or removal of the new copy.
+
+Long pages are captured in segments up to 40,000 CSS pixels. Check full height, matched sections and controls on each device. For a badly stacked layout the tool first trials relevant historical CSS or responsive columns. Review the proposed CSS before requesting approval. Never infer a complete match from the shared area alone.
+
+A long-running finish_build_benchmark, verify_completed_design or optimise_visual_match simulation may return a jobId. Poll get_job_status with that ID and includeResult true after retryAfterSeconds. Keep the same connection. Read result when completed and use resumeWith if another benchmark slice is needed. Results expire ten minutes after completion or on process restart. Check the saved state before restarting. Distinguish queue wait from browser time, corrected inputs from unresolved errors, and verificationPeriod from the build-only rate. The benchmark checks the CSS inverse on a disposable copy without writing to a shop.
+
+Confirm rights first. Supply full-page screenshots from this store’s media library for desktop (1440px wide) and phone (390px wide). A tablet reference is optional. Use the exact revision and path. For example
 
 ```json
-{"workspace":"design-copy","revision":"CURRENT_REVISION","authorized":true,"path":"/","references":{"desktop":{"src":"/api/images/desktop.png"},"phone":{"src":"/api/images/phone.png"}},"dryRun":true}
+{"workspace":"draft","revision":"CURRENT_REVISION","authorized":true,"path":"/","references":{"desktop":{"src":"/api/images/desktop.png"},"phone":{"src":"/api/images/phone.png"}},"dryRun":true}
 ```
 
 Compare each screen’s score, height gap, section positions and typography estimates. The tool tries responsive CSS, rejects measured regressions and flags duplicate controls for human review. It cannot infer exact font identities from pixels. The 95 target requires complete coverage on all supplied screens. Report unmatched sections and any remaining gap honestly. If the search stalls, fix the source artwork, font, structure or content and simulate again.
 
-For an authorised save, review the proposed CSS and repeat the same request with the returned plan, simulationId and dryRun set to false. Follow owner approval requirements. Confirm postSaveVerified and the new revision. A failed saved check triggers guarded rollback. If the revision changed, read it again before editing. Independently check accessibility and the simulated checkout. Never publish as part of matching.
+For an authorised save, review the proposed CSS and repeat the same request with the returned plan, simulationId and dryRun set to false. Follow owner approval requirements. Confirm postSaveVerified and the new revision. If the revision changed, read it again before editing. Independently check accessibility and the simulated checkout. Never publish as part of matching.
 
 ## Other workspace edits
 
