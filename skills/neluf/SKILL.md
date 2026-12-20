@@ -150,6 +150,14 @@ Compare each screen’s score, height gap, section positions and typography esti
 
 For an authorised save, review the proposed CSS and repeat the same request with the returned plan, simulationId and dryRun set to false. Follow owner approval requirements. Confirm postSaveVerified and the new revision. If the revision changed, read it again before editing. Independently check accessibility and the simulated checkout. Never publish as part of matching.
 
+### Full connected performance retest
+
+For a full regression, use check_performance_budget on the requested private design after functional checks. Only do this in connected mode. If the tool is unavailable, report the check as unverified and identify the missing access. Keep the store's budget unchanged.
+
+For the standard main draft homepage baseline use `{"path":"/","show":"draft","workspace":"draft","device":"phone"}`. For a named workspace substitute its exact name. Confirm the measured design, revision and profile match the target on each run. Run three times sequentially within the available browser allowance. Respect retry delays. Keep other profiles separate.
+
+Read budget.results for all 12 checks. Report LCP, FCP, TTFB, layout shift (CLS), total blocking time, total transfer, image, JavaScript, CSS and font sizes, request count and third-party transfer. Include each limit, measured value and result. Report per-run pass counts and medians across comparable runs. Flag any failed, missing or unmeasured check even if the median passes. Record the budget source and any profile changes. These are lab results. Report real visitor data separately.
+
 ## Other workspace edits
 
 Use a named workspace for alternatives. Choose native settings first, then scoped CSS, reusable components and area templates for bespoke layouts. Leave checkout logic, customer data and publication decisions to the appropriate authorised flow.
