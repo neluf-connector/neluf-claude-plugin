@@ -150,6 +150,16 @@ Compare each screen’s score, height gap, section positions and typography esti
 
 For an authorised save, review the proposed CSS and repeat the same request with the returned plan, simulationId and dryRun set to false. Follow owner approval requirements. Confirm postSaveVerified and the new revision. If the revision changed, read it again before editing. Independently check accessibility and the simulated checkout. Never publish as part of matching.
 
+### Full regression on a connected shop
+
+Keep independent reconstruction offline until the merchant requests a connection. For a connected test, reuse get_session_context and record host, workspace, revision, permissions, backgroundJobs and browserQueue. Check the live schema. Run browser jobs one at a time. For mapping alone use import_precision_design with a fresh newWorkspace name, authorized true only with rights, dryRun true and render false. On job_queue_busy respect retryAfterSeconds. Retry only a rejected, unstarted request. Poll get_job_status with includeResult true for a jobId. Never replay an uncertain write.
+
+Use preview_precision_design with an authorised rendered, script-free snapshot. Record source and reference dimensions and hashes. Compare at the original CSS viewportWidth on desktop and phone. Repeat without references to isolate rendering faults. Record outerWidth, frameWidth, innerWidth, devicePixelRatio, visualScale, page height, overflow, broken images and unresolved visible controls. The disposable capture uses DPR 1. Count a simulated basket pass only when the intended control adds exactly one line. Report the hit target and before and after counts. Keep this separate from native optimise_visual_match dryRun results. Preserve the same references, viewport settings and trial limit for comparisons. Report partial coverage, timeouts and any score below 95%.
+
+Run verify_completed_design on the exact private revision. With inventory access use the 24-character draftProductId from list_digital_products, never the numeric catalogue ID. Test a published productPath separately. Report private binding, preview button and simulated journey evidence separately from public readiness. Supply an approved baseline and permitted changes only when available. Keep unverified checks explicit. Run check_performance_budget three times on the same phone profile and report all 12 checks, failures and medians. Never change budgets, publish, take payment or create a real order for a rehearsal.
+
+Separate tool failures, approval holds, retry attempts, gateway receipts and confirmed client delivery. A supporting client can acknowledge an actually received result with notifications/neluf/delivery using operationId from result._meta['neluf.com/operationId'] and state client_received. For a legitimate retry use params._meta['neluf.com/retryOf'] with the original ID on the same connection and tool within 180 seconds. These are protocol fields, not tool arguments. Leave missing receipts unknown.
+
 ### Full connected performance retest
 
 For a full regression, use check_performance_budget on the requested private design after functional checks. Only do this in connected mode. If the tool is unavailable, report the check as unverified and identify the missing access. Keep the store's budget unchanged.
