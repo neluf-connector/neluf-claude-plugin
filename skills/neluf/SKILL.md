@@ -91,6 +91,16 @@ Use run_design_qa with commerce true for offline checks or open_commerce_sandbox
 
 Use run_checkout_journey for the browser journey through basket and checkout. For a private digital product supply draftProductId with inventory access. Check stage results, blocked requests, totals, shipping, tax and discounts. Report which checks used sample data, which used a private draft and what remains untested. A passing journey proves neither payment nor order creation, delivery or publication. Never submit a real transaction to complete a test.
 
+## New private shop with one owner link
+
+When the owner requests a new shop, first check for an existing connection. Ask together, “What would you like to call your shop, and which email address should receive the setup code?” Reuse details already provided. Ask only for missing details and permission to send the verification email. Never invent an address. Explain that the email becomes the shop contact and the shop stays private.
+
+Use a secure HTTP client to POST JSON to https://admin.neluf.com/api/assistant with action start, client Codex or Claude, email and name. Substitute the actual supplied values. Include country (two-letter code) and slug if known. Omit an unknown slug so Neluf can suggest one from the name. Never put these details into a URL. Never send a bare start request when the owner has supplied details.
+
+Give the owner verification_url and verification_id. The owner opens the link, matches the reference, enters the code emailed when the page opens, checks the permanent address and country, then reviews permissions in that same tab. Never ask for the code in chat or operate the page on their behalf. Keep poll_token private. Continue polling action poll with that token every five seconds, including after the owner completes the browser steps. On approval_required compare user_code and poll the returned token_endpoint with the private device_code using the OAuth device flow. Do not start another connection or send a second permission link. Confirm access with a read-only store call. Never publish automatically.
+
+If secure HTTP and private credential handling are unavailable, use the supported connector path instead and explain the limitation. Keep independent design work offline until the owner asks to connect. Use the separate SHOP-code flow only for explicitly requested chat-only setup.
+
 ## Draft a shop
 
 During visual design work, open the matching store preview in the app’s visible side browser beside the chat as soon as a draft is available. Reuse the same pane throughout the task and let it update after each edit. Keep it open for the merchant. Respect chat-only requests and never reopen a pane the merchant closes. Use MCP for all edits. If the pane is unavailable or needs sign-in, show progress with render_preview in chat and continue. Never launch an external browser just for a preview. Use only a preview URL returned by Neluf for the selected shop and matching draft. Never expose a signed link in chat without permission. Do not publish to show progress.
