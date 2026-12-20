@@ -160,6 +160,14 @@ Compare each screen’s score, height gap, section positions and typography esti
 
 For an authorised save, review the proposed CSS and repeat the same request with the returned plan, simulationId and dryRun set to false. Follow owner approval requirements. Confirm postSaveVerified and the new revision. If the revision changed, read it again before editing. Independently check accessibility and the simulated checkout. Never publish as part of matching.
 
+### Private design testing in Neluf 1.38
+
+Call start_build_benchmark before uploads. Record registration-to-first-draft time separately. A saved precision workspace counts as a first draft. Keep approval holds separate from failures. Do not describe a draft SEO edit as publication. Read get_launch_checklist before reporting launch readiness.
+
+Group authorised reference uploads in propose_change_set. Use a separate private setup group for create_digital_product with draft status and no files, update_digital_product with fileIds and id "@draft:1", update_product_seo with handle "@draft:1", and import_precision_design with a newWorkspace and dryRun false. Use confirm true where required. The number refers to the earlier creation step. Show each choice and honour exclusions. Resubmit original reference and import arguments in apply_change_set.inputs keyed by change number. Keep payment and publication out of the group.
+
+Use preview_as_customer with action link and workspace for a signed-in owner. Never substitute a shareable link. Check find_broken_references.precision, then verify_functional_parity for desktop clicks and phone taps. Report blocked, hidden or untested actions separately. These probes verify input events, not successful payments. Inspect the inner frame for keyboard and heading evidence. Use compare_to_mockup with fullPage true on comparable pages. When a single product replaces a catalogue, put scopeDifference on each affected benchmark mockup and explain why a direct score would mislead.
+
 ### Full regression on a connected shop
 
 Keep independent reconstruction offline until the merchant requests a connection. For a connected test, reuse get_session_context and record host, workspace, revision, permissions, backgroundJobs and browserQueue. Check the live schema. Run browser jobs one at a time. For mapping alone use import_precision_design with a fresh newWorkspace name, authorized true only with rights, dryRun true and render false. On job_queue_busy respect retryAfterSeconds. Retry only a rejected, unstarted request. Poll get_job_status with includeResult true for a jobId. Never replay an uncertain write.
