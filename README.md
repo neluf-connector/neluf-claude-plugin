@@ -2,7 +2,7 @@
 
 Run your Neluf shop in conversation. Inspect and edit a design draft, check phone and desktop layouts, upload a PDF or ZIP and prepare an unpublished product. With the owner's permission, Claude can also read orders and customers, fulfil and cancel orders, change prices and stock, draft emails, forms, pages and blog posts, manage search listings and redirects, and save notes and workflows.
 
-Store version 1.26.0 lists 385 tools. This Claude connector offers up to 377 after gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
+See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
 ## Connect
 
