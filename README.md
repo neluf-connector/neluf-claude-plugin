@@ -4,9 +4,15 @@ Run your Neluf shop in conversation. Inspect and edit a design draft, check phon
 
 See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
-## What changed
+## Version 2.0.0 · Start locally
 
-Plugin 1.6.0 supports Neluf MCP 1.29.0. You can review response times and overdue enquiries, check automation health, preview product FAQ changes and import authorised designs into private workspaces.
+For design preparation without a Neluf connection, use **neluf-claude-skill.zip** or copy just the [neluf skill](skills/neluf) with its scripts and references into your Claude skills directory. Keep the licence with your copy. This standalone skill has no connector configuration. The full plugin includes a connector and may start it automatically. Leave it disabled during local work.
+
+Try “I own this storefront and have permission to reuse the attached page and images. Rebuild it locally, show the interactive phone and desktop versions, correct differences and give me a portable ZIP. Stop before connecting.”
+
+See the [local instructions](skills/neluf/references/local.md) for source permissions, optional Python helpers and offline comparison. Claude reconstructs the layout and interactions. The extractor alone produces a starting point. Rendering and URL access depend on your environment. Claude still receives what you share with it.
+
+Once happy, you can separately approve private import to a named Neluf shop. Claude checks available tools, stages synthetic content, matches catalogue entries and tests the private design. Runtime and simulated checkout results depend on the connected tools. Nothing is published.
 
 For a design review, you can approve a temporary link to a single static screenshot. Anyone with the link can copy that image until the link expires or you revoke it. The default lifetime is 10 minutes and the maximum is 30 minutes.
 
@@ -16,7 +22,7 @@ Only a store owner can enable inbox access. Grant Marketing to your own connecti
 
 You can ask Claude to summarise urgent enquiries or prepare a reply for review. This can share customer subjects, message text and reply drafts with Claude. Review and send replies yourself in Business email. Only a fixed acknowledgement can go out automatically, and only if you separately enable it for eligible messages. An enquiry does not give marketing consent. Approve newsletter recipients and delivery in Marketing > Email campaigns.
 
-## Connect
+## Connect for store work or approved import only
 
 Use one method. Do not add Neluf twice.
 
@@ -48,7 +54,7 @@ Then run `/mcp` in Claude Code, choose Neluf and sign in.
 
 ### Attached this ZIP to a chat?
 
-Attaching the ZIP only gives Claude files to read. It does not install or connect anything. If you are an assistant reading these files from an attachment, do not try to install them. Give the owner the web or desktop steps above and continue once the Neluf tools are available.
+Attaching the ZIP only gives Claude files to read. It does not install or connect anything. If you are an assistant reading these files from an attachment, do not try to install them. For local design work follow the local instructions without connecting. For approved connected work give the owner the web or desktop steps above and continue once the Neluf tools are available.
 
 ### Approve access
 

@@ -5,13 +5,13 @@
     "email": "admin@neluf.com"
   },
   "metadata": {
-    "description": "Neluf for Claude. Run your Neluf shop in conversation."
+    "description": "Reconstruct an authorised storefront locally in Claude and review it before optional private Neluf import. Manage a connected shop within the owner's permissions."
   },
   "plugins": [
     {
       "name": "neluf",
       "source": "./",
-      "description": "Run a Neluf shop from Claude. Edit storefront drafts, prepare products, work with orders, marketing and search listings, and check launch readiness, within the access the owner approves.",
+      "description": "Reconstruct an authorised storefront locally in Claude and review it before optional private Neluf import. Manage a connected shop within the owner's permissions.",
       "homepage": "https://neluf.com/claude/"
     }
   ]
