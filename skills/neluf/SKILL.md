@@ -101,6 +101,16 @@ To pair an icon with editable text use setHeader with logoDisplay both, logoMobi
 
 ## Match an authorised design in a connected shop
 
+### Preview before saving
+
+Call preview_precision_design with authorised, self-contained rendered HTML, or use import_precision_design with dryRun true. Review desktop and phone screenshots before a separate save. No merchant scripts run. Check coverage, missing assets and script warnings before comparing control counts. A smaller count after script removal may indicate missing content. Use render false on import only when a mapping-only check is sufficient.
+
+Read unresolvedControls for the label, section, element ID, visibility and suggested action. Use nextControlOffset to page through large lists. Separate usableLive, usableInPreview, draftDependencies and missing. Explicitly mapped draft products may be rehearsed in the isolated basket. They remain unavailable for live sales. Do not create a replacement for a draft. No real order, email or delivery was tested by that rehearsal.
+
+For future tests use save_design_reference with the original PNG, JPEG or WebP in base64, authorized true and its CSS viewportWidth. Review first, then confirm true for private storage. This path preserves the uploaded bytes. Use referenceId in place of src. Never replace an earlier benchmark’s references when claiming a direct comparison. Report resampling warnings and the full section correspondence, including collapsed panels, missing elements and duplicate controls.
+
+For slow calls, including get_reference_layout, poll get_job_status with includeResult true. Respect retryAfterSeconds and unknown ETA. Record the operation ID if a response is interrupted. Separate server computation, gateway receipt, client-observed transport failures, corrected inputs and approval holds. A gateway receipt alone does not prove client delivery. Report each unverified check with its prerequisite and next step.
+
 ### Precision design for an authorised HTML homepage
 
 Use standard blocks for ordinary store edits. Choose Precision design to retain the structure, CSS, safe inline SVG and embedded assets of a supplied HTML page. Start in a new named workspace. Never send the merchant's source until they authorise it. Remove personal information, secrets, form values and customer data first.
