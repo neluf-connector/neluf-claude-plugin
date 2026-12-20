@@ -7,6 +7,8 @@ description: Reconstruct an authorised storefront from a URL, export or screensh
 
 ## Choose the mode before any tool call
 
+Version 3 includes capture.py, rebuild.py and compare.py. Prefer the measured multi-page workflow to freehand reconstruction. Capture only authorised inputs, retain the private working history and use a new approval receipt whenever the delivery files change.
+
 **A. Local design preparation.** For a reference URL, files, screenshots, recreation, comparison or an unapproved design migration, read [the local workflow](references/local.md) and follow it exclusively. Confirm rights first. Build, test, improve and deliver a portable interactive preview without contacting Neluf. Do not request sign-in. Stop for merchant review. Ignore the connected instructions below in A.
 
 **B. Optional private import.** Only after the merchant is happy with the identified version AND explicitly authorises transfer to a specific Neluf shop, follow the connected setup and private import steps below. If approval or destination is unclear stay local. Never publish.
@@ -60,6 +62,8 @@ For editable commerce pages, save a template with kind "area" and settings.block
 Only use tools listed for this connection. Never attempt refunds, publication or arbitrary tool calls.
 
 ### Import and review a private design
+
+Check the approved package against the independent receipt before transfer. Convert pages and templates from migration.json and components.json into supported native design sections. Never execute or upload source scripts. Where available, supply a matching screenshot, unique selector, exact path and measuredStyles for each visual repair sample. Use dashed CSS keys and only the relevant values. Product and collection templates, navigation, footer, purchase panels and cards need checks at their own viewport and path. Use simulate_visual_repairs before requesting approval. Unsupported CSS, missing typefaces, extrapolated breakpoints and untested interactions require explicit review.
 
 Reconfirm the approved version, rights scope, target shop identity and private workspace before transfer. Check tool schemas and permissions. Never upload raw source, original scripts, secrets, personal data or the entire local ZIP. Convert the approved local manifest to get_design_package_schema using native editable blocks and controls. Set authorized only for confirmed rights. Use check_design_compatibility, map_external_components and extract_design_tokens. Report unsupported behaviour and preserve local originals.
 
