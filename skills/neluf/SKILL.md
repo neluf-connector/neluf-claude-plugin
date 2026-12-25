@@ -17,7 +17,7 @@ For unrelated requests about an existing Neluf store use the connected workflow 
 
 ## Connected workflow only
 
-### Digital Product Launchpad in Neluf 1.49.0
+### Digital Product Launchpad in Neluf 1.50.0
 
 Check get_installation_status first. For a new private installation, request owner approval with start_installation, the selected areas, a named workspace and revision for design work and a duration of 5 to 120 minutes. Existing permissions still apply. Use propose_installation_changes for eligible new draft products, pages and blog posts. Review the results before checkpoint_installation. Use close_installation when finished. Opening the store is a separate owner decision.
 
@@ -59,7 +59,7 @@ Check which tools the connection exposes. Start with a read-only call. Check get
 
 The connector asks for seven access areas: design (design and homepage, including images, pages, blog posts and SEO), catalog, catalog:write (prices, stock, files and product drafts), orders:read, orders:write, marketing and workspace (notes, workflows and admin pages). The owner ticks which to allow on the approval page and can change them later in the store admin under AI > Connect your AI without reconnecting. It offers every store tool those areas allow. Connections approved before 18 December 2026 keep design and catalog:write only until the owner ticks more or reconnects. Check the tools actually offered. For a missing permission, identify the required area and explain how to grant it there. For a disabled feature or an excluded tool, explain the limitation. Never request unrelated access.
 
-### Digital shops in Neluf 1.49.0
+### Digital shops in Neluf 1.50.0
 
 For a new shop, ask for the shop name and owner email together, reuse details already supplied and confirm the business country if needed. Follow https://neluf.com/assistant-setup.txt for the supported client. Keep codes and credentials out of chat. Let the owner complete verification and approve access. For an existing shop reuse its connection, check get_session_context and use only the tools actually granted.
 
@@ -71,7 +71,7 @@ Digital-only shops need no stock quantities, shipping settings, saved carts or c
 
 Confirmed successful digital purchases lead to My Account and My downloads. Guests can download straight after paying, in the same browser, for 24 hours. After that they sign in with the email address they paid with. Pending, held, failed or cancelled payments do not unlock files. Keep the direct download action and first-download consent for immediate supply. Do not describe it as a blanket loss of statutory rights. Eligible buyers can leave a 1–5 star review. Submissions and edits trigger owner notifications. Preview test reviews are marked [TEST] and excluded from public ratings. Never fabricate reviews or claim email delivery without evidence.
 
-### Newer store tools in Neluf 1.49.0
+### Newer store tools in Neluf 1.50.0
 
 Use only the tools offered in this session. These features also depend on the access areas, plan and switches the owner chose. If a live tool description differs from this guide, follow the tool.
 
@@ -81,7 +81,9 @@ Offers that raise order value come in three kinds. For shoppers with some of a b
 
 After-payment offers: call list_post_purchase_offers first, because a store must take its own payments to use them. create_post_purchase_offer saves an offer switched off. For the rest of a collection at the difference in price, use priceType upgrade with the bundle as targetId. Run preview_post_purchase_offer, then test_post_purchase_offer for accept, decline and card_declined. These tests use pretend money. Only use enable_post_purchase_offer when the merchant wants the offer live. No thanks, a refused card or an unfinished payment all lead straight to the customer's downloads at /account?tab=downloads. There is no second offer, and the first order never changes.
 
-Gifts: a buyer of downloads can enter a friend's email at checkout. Use list_gift_orders to check one. Use manage_gift_order to resend the email or correct the address only when the merchant agrees.
+Gifts: a buyer of downloads can enter a friend's email at checkout. Use list_gift_orders to check one. Use manage_gift_order to resend the email or correct the address only when the merchant agrees. Product pages can also show two buttons, Buy for me and Gift to a friend, in place of the one download button. Read get_purchase_buttons, run test_purchase_buttons, which uses pretend orders only, show the merchant the result, then use set_purchase_buttons. The owner approves switching them on. One order goes to one person, so a gift gives the downloads to the friend only and the receipt to the buyer. One-per-customer offers, free products and products that are posted keep the one button.
+
+Apple Pay and Google Pay: Neluf registers and checks the store’s address by itself, and again when the store gets its own domain. Read the wallets part of get_domain_status. There is no file to upload and nothing for the owner to do. Ready means the buttons can show at checkout on devices that support them, so never promise them on every device.
 
 Customer email designs: start with list_email_designs and get_email_design. Save every changed email in one save_email_design_draft call, then use send_test_email_design, which goes only to the owner. The owner decides when a design is published. Sign-in emails cannot be changed.
 

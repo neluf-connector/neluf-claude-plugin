@@ -4,7 +4,7 @@ Run your Neluf shop in conversation. Inspect and edit a design draft, check phon
 
 See the [Claude tool list](https://neluf.com/claude/#tools) for the current store version and gateway exclusions. Your permissions, store features and the tools available in your session determine what you can use. The plugin version tracks these instructions separately.
 
-## Version 3.11.0 · Start locally
+## Version 3.12.0 · Start locally
 
 Capture several authorised pages and their computed styles, build responsive templates, compare screenshots with a slider and verify the approved file checksums before packaging. Resume an interrupted job or review changes against a previous draft. The helpers require Python, Pillow and Playwright Chromium. Captures do not run source JavaScript. Dynamic states and checkout require separate review.
 
@@ -86,6 +86,7 @@ Claude gets every store tool the ticked areas allow. Change the areas later in y
 - “Give me this morning’s briefing. Don’t change anything.”
 - “Offer buyers of two planners the full collection for the difference. Show me the figures and test it before anything goes live.”
 - “Which store apps would help me get repeat orders? Show me drafts. Don’t switch anything on.”
+- “Test the Buy for me and Gift to a friend buttons with pretend orders and show me the result.”
 - “What is still preventing this shop from launching?”
 
 Claude reads the current values and asks you to confirm the exact order, price or stock change before it touches the live shop. Through this connector Claude cannot issue refunds, take payments, publish a design, component, form, popup, option set, trade price list or subscription plan, put a product, bundle, page or blog post live, or launch the store. You do those in the store admin. An email to a group of customers goes out only after you approve it, and only to people who agreed to marketing. Review drafts for accuracy before publication.
