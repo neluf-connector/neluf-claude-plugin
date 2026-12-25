@@ -17,7 +17,7 @@ For unrelated requests about an existing Neluf store use the connected workflow 
 
 ## Connected workflow only
 
-### Digital Product Launchpad in Neluf 1.48.2
+### Digital Product Launchpad in Neluf 1.49.0
 
 Check get_installation_status first. For a new private installation, request owner approval with start_installation, the selected areas, a named workspace and revision for design work and a duration of 5 to 120 minutes. Existing permissions still apply. Use propose_installation_changes for eligible new draft products, pages and blog posts. Review the results before checkpoint_installation. Use close_installation when finished. Opening the store is a separate owner decision.
 
@@ -59,7 +59,7 @@ Check which tools the connection exposes. Start with a read-only call. Check get
 
 The connector asks for seven access areas: design (design and homepage, including images, pages, blog posts and SEO), catalog, catalog:write (prices, stock, files and product drafts), orders:read, orders:write, marketing and workspace (notes, workflows and admin pages). The owner ticks which to allow on the approval page and can change them later in the store admin under AI > Connect your AI without reconnecting. It offers every store tool those areas allow. Connections approved before 18 December 2026 keep design and catalog:write only until the owner ticks more or reconnects. Check the tools actually offered. For a missing permission, identify the required area and explain how to grant it there. For a disabled feature or an excluded tool, explain the limitation. Never request unrelated access.
 
-### Digital shops in Neluf 1.48.2
+### Digital shops in Neluf 1.49.0
 
 For a new shop, ask for the shop name and owner email together, reuse details already supplied and confirm the business country if needed. Follow https://neluf.com/assistant-setup.txt for the supported client. Keep codes and credentials out of chat. Let the owner complete verification and approve access. For an existing shop reuse its connection, check get_session_context and use only the tools actually granted.
 
@@ -71,7 +71,7 @@ Digital-only shops need no stock quantities, shipping settings, saved carts or c
 
 Confirmed successful digital purchases lead to My Account and My downloads. Guests can download straight after paying, in the same browser, for 24 hours. After that they sign in with the email address they paid with. Pending, held, failed or cancelled payments do not unlock files. Keep the direct download action and first-download consent for immediate supply. Do not describe it as a blanket loss of statutory rights. Eligible buyers can leave a 1–5 star review. Submissions and edits trigger owner notifications. Preview test reviews are marked [TEST] and excluded from public ratings. Never fabricate reviews or claim email delivery without evidence.
 
-### Newer store tools in Neluf 1.48.2
+### Newer store tools in Neluf 1.49.0
 
 Use only the tools offered in this session. These features also depend on the access areas, plan and switches the owner chose. If a live tool description differs from this guide, follow the tool.
 
@@ -85,11 +85,27 @@ Gifts: a buyer of downloads can enter a friend's email at checkout. Use list_gif
 
 Customer email designs: start with list_email_designs and get_email_design. Save every changed email in one save_email_design_draft call, then use send_test_email_design, which goes only to the owner. The owner decides when a design is published. Sign-in emails cannot be changed.
 
-Writing to customers: send_business_reply sends one saved inbox reply, only when the owner has allowed sending. For one customer use check_customer_contact, draft_customer_message, then send_customer_message. Stop if the check says no or not known. Discount codes use draft_discount_code, then create_discount_code with exactly the arguments returned, and end_discount_code to stop one. The owner approves every reply, message and code. Never write to a list, and never retry a send whose result is unknown.
+Writing to customers: send_business_reply sends one saved inbox reply, only when the owner has allowed sending. For one customer use check_customer_contact, draft_customer_message, then send_customer_message. Stop if the check says no or not known. Discount codes use draft_discount_code, then create_discount_code with exactly the arguments returned, and end_discount_code to stop one. The owner approves every reply, message and code. For a group use a campaign, never these tools, and never retry a send whose result is unknown.
 
 Search and adverts: audit_seo gives separate scores for technical health, content, speed and visibility in Google. After the owner publishes a page, check get_indexnow_status. Accepted means received, never indexed. get_ad_connections, get_ad_performance and get_ad_link_tags only read or prepare links. They cannot create, change or pay for adverts. Keep the platform's claimed sales separate from the sales the store recorded.
 
 Faults in a tool: use draft_problem_report, then submit_problem_report once the merchant agrees. After a fix, retest before confirm_problem_fixed. Never work around a fault by changing something else.
+
+Apps: the store has twenty optional tools of its own, and every one is off until the merchant switches it on. Start with list_store_apps. It says what each app does, whether it is on and what is still missing, such as a business mailbox. Suggest an app only when it answers what the merchant asked for. Save the draft and preview it first, then use set_store_app. The owner approves switching an app on. Switching it off is immediate and keeps the settings. An app that is off does nothing and contacts nobody.
+
+Apps that sell: promotions, loyalty points and friend links, affiliates, popups, product feeds, advert tracking, subscriptions, review requests, customer groups and campaigns, automations, and stock and price alerts. Apps for orders and running the store: helpdesk, invoices, order tracking, returns, wholesale prices and quotes, product options, search words and suggestions, spreadsheet import and export, and personal PDF copies. Most follow the same order: save a draft, preview or test it, show the merchant the result, then ask to make it live.
+
+Emails to a group: build it with save_customer_segment and preview_segment, write with save_campaign_draft, check with preview_campaign and test_campaign, then use schedule_campaign. Only people who agreed to marketing are included. State the number of people and the finish time before asking for approval. Never add someone who has unsubscribed. For automations use create_workflow_draft, test_workflow and then enable_workflow.
+
+Subscriptions are for digital products, monthly or yearly. Read get_subscription_capabilities before promising anything. A published plan can never change its price, period or products, so confirm all three first. Simulated renewals use pretend money. Do not describe one as a real payment.
+
+Reviews: ask every real buyer in the same way. Never write a review, offer a reward for a good one or ask only happy customers.
+
+Returns and invoices: decide_return_request emails the customer but moves no money. A refund is always a separate step for the owner. Invoices state the tax rate the store has set. Never advise on tax.
+
+Imports: run preview_store_import first and show what would change, then run_store_import. Changed fields can be put back for 14 days with undo_store_import.
+
+Payments: get_order_payment_transactions reports each fact about a payment separately. Use get_payment_reconciliation and get_payout_reconciliation to compare payments with orders. Not known means not known. Never report it as zero or as a fault.
 
 Approvals: the owner can approve a request and skip further ones for 72 hours, or switch on "Go ahead when I ask" for one connection. Then do exactly what the merchant asked, once, and nothing more. Refunds, orders, deletions, emails to customers, discount codes, legal and business details and payment settings still ask every time. The Claude directory connector never publishes or refunds, whatever the owner has switched on.
 
